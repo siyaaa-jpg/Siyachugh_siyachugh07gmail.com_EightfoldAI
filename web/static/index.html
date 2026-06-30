@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unify · Candidate Profile Unifier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+  :root{
+    --ink:#14182b;--ink-soft:#475069;--muted:#8a93ab;--line:#e7e9f1;--paper:#f4f5f9;
+    --card:#fff;--brand:#4338ca;--brand-soft:#eef0fe;--brand-ink:#3730a3;
+    --good:#0f9d6b;--mid:#d98215;--low:#d6455c;
+    --shadow:0 1px 2px rgba(20,24,43,.04),0 12px 28px -16px rgba(20,24,43,.18);--radius:14px;
+  }
+  *{box-sizing:border-box}html,body{margin:0}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.seg-btn,.btn{font-family:'Space Grotesk','Inter',sans-serif}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 28px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#4f46e5,#6d28d9);color:#fff;font-weight:700;font-size:22px;font-family:'Space Grotesk';box-shadow:0 6px 16px -6px rgba(79,70,229,.7)}
+  .brand h1{margin:0;font-size:20px;letter-spacing:-.2px}.brand p{margin:0;font-size:12.5px;color:var(--muted)}
+  .topbar-tag{font-size:13px;color:var(--ink-soft);max-width:420px;text-align:right}
+  .layout{display:grid;grid-template-columns:340px 1fr;gap:24px;padding:24px 28px;align-items:start;max-width:1280px;margin:0 auto}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);position:sticky;top:92px}
+  .panel-title{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:18px 0 10px}.panel-title:first-child{margin-top:0}
+  .quick{display:grid;gap:8px;margin-bottom:14px}
+  .dropzone{border:1.5px dashed #cdd2e4;border-radius:12px;padding:22px 14px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+  .dropzone:hover,.dropzone.drag{border-color:var(--brand);background:var(--brand-soft)}
+  .dz-strong{margin:0 0 4px;font-weight:600;font-size:14px}.dz-sub{margin:0;font-size:12.5px;color:var(--muted)}
+  .link{color:var(--brand);font-weight:600}
+  .filelist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+  .filelist li{display:flex;align-items:center;justify-content:space-between;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:12.5px}
+  .filelist .tag{font-size:10.5px;color:var(--brand-ink);background:var(--brand-soft);border-radius:6px;padding:2px 7px;font-weight:600}
+  .filelist .x{cursor:pointer;color:var(--muted);border:0;background:none;font-size:15px}.filelist .x:hover{color:var(--low)}
+  .seg{display:flex;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px}
+  .seg-btn{flex:1;border:0;background:none;cursor:pointer;padding:8px 6px;border-radius:7px;font-size:12.5px;font-weight:600;color:var(--ink-soft);transition:all .15s}
+  .seg-btn.active{background:#fff;color:var(--brand-ink);box-shadow:var(--shadow)}
+  .hint{font-size:12px;color:var(--muted);margin:9px 2px 16px;min-height:30px}
+  .btn{width:100%;border:0;cursor:pointer;border-radius:10px;padding:11px 14px;font-size:14px;font-weight:600;transition:all .15s}
+  .btn.primary{background:var(--brand);color:#fff;box-shadow:0 8px 18px -8px rgba(67,56,202,.8)}.btn.primary:hover{background:#3b30bb}.btn.primary:disabled{opacity:.55;cursor:default}
+  .btn.ghost{background:var(--paper);color:var(--ink-soft);border:1px solid var(--line);font-size:12.5px}.btn.ghost:hover{border-color:var(--brand);color:var(--brand-ink)}
+  .status{font-size:12.5px;color:var(--muted);margin:12px 0 0;text-align:center;min-height:16px}
+  .results{display:grid;gap:18px}
+  .empty{background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:70px 24px;text-align:center;color:var(--muted)}
+  .empty-art{font-size:40px;color:#c9cee0}.empty h3{margin:10px 0 6px;color:var(--ink-soft)}.empty p{margin:0 auto;max-width:360px;font-size:13.5px}
+  .summary{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow)}
+  .summary .big{font-size:24px;font-weight:700;font-family:'Space Grotesk';color:var(--brand-ink)}
+  .summary .sep{width:1px;height:26px;background:var(--line)}.summary .meta{font-size:13px;color:var(--ink-soft)}.summary .toggle{margin-left:auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .card-head{display:flex;align-items:center;gap:16px;padding:20px 22px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fbfbff,#fff)}
+  .avatar{width:52px;height:52px;border-radius:14px;flex:none;display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700;font-size:20px;color:var(--brand-ink);background:var(--brand-soft)}
+  .card-head .who h3{margin:0;font-size:18px;letter-spacing:-.2px}.card-head .who p{margin:2px 0 0;font-size:13px;color:var(--ink-soft)}
+  .cid{font-size:11px;color:var(--muted);font-family:ui-monospace,monospace}
+  .conf-ring{margin-left:auto;text-align:center;flex:none}.conf-ring .val{font-size:18px;font-weight:700;font-family:'Space Grotesk'}.conf-ring .lab{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+  .card-body{padding:6px 22px 20px}
+  .section{padding:16px 0;border-bottom:1px solid var(--line)}.section:last-child{border-bottom:0}
+  .section h4{margin:0 0 12px;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-family:'Inter'}
+  .kv{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;font-size:13.5px}.kv .k{color:var(--muted)}.kv a{color:var(--brand);text-decoration:none}.kv a:hover{text-decoration:underline}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:5px 11px 5px 6px;font-size:12.5px;background:#fff}
+  .chip .dot{width:9px;height:9px;border-radius:50%;flex:none}.chip .pct{color:var(--muted);font-size:11px}
+  .timeline{display:grid;gap:14px}.tl{display:grid;grid-template-columns:120px 1fr;gap:14px}
+  .tl .when{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.tl .what b{font-size:13.5px}.tl .what .co{color:var(--brand-ink)}.tl .what p{margin:3px 0 0;font-size:12.5px;color:var(--ink-soft)}
+  details.prov{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  details.prov summary{cursor:pointer;padding:11px 14px;font-size:12.5px;font-weight:600;color:var(--ink-soft);background:var(--paper);list-style:none}
+  details.prov summary::-webkit-details-marker{display:none}
+  .prov-table{width:100%;border-collapse:collapse;font-size:12.5px}.prov-table td{padding:8px 14px;border-top:1px solid var(--line)}.prov-table .f{font-weight:600}
+  .src{font-size:11px;background:var(--brand-soft);color:var(--brand-ink);border-radius:6px;padding:2px 8px;font-weight:600}
+  .method{color:var(--muted);font-family:ui-monospace,monospace;font-size:11px}
+  .json{background:#11152a;color:#d7defb;border-radius:12px;padding:16px 18px;font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:12.5px;overflow:auto;max-height:460px;white-space:pre;line-height:1.55}
+  .toggle-btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 12px;font-size:12.5px;cursor:pointer;font-weight:600;color:var(--ink-soft)}.toggle-btn:hover{border-color:var(--brand);color:var(--brand-ink)}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:all .25s;z-index:50}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media(max-width:860px){.layout{grid-template-columns:1fr}.panel{position:static}.topbar-tag{display:none}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">U</span>
+      <div><h1>Unify</h1><p>Candidate Profile Unifier</p></div>
+    </div>
+    <div class="topbar-tag">One clean profile from many messy sources — with provenance &amp; confidence</div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel">
+      <h2 class="panel-title">1 · Sources</h2>
+      <div class="quick">
+        <button class="btn ghost" data-sample="maya">Load demo · Maya (6 sources)</button>
+        <button class="btn ghost" data-sample="batch">Load batch · 6 candidates</button>
+      </div>
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" multiple accept=".csv,.json,.txt,.pdf,.docx" hidden />
+        <p class="dz-strong">Drop source files here</p>
+        <p class="dz-sub">or <span class="link">browse</span> · CSV · JSON · TXT · PDF · DOCX</p>
+      </div>
+      <ul class="filelist" id="filelist"></ul>
+
+      <h2 class="panel-title">2 · Output schema</h2>
+      <div class="seg" id="configSeg">
+        <button class="seg-btn active" data-config="default">Default</button>
+        <button class="seg-btn" data-config="custom_minimal">Minimal</button>
+        <button class="seg-btn" data-config="recruiter_view">Recruiter</button>
+      </div>
+      <p class="hint" id="configHint">Full canonical schema — every field, with provenance and confidence.</p>
+
+      <button class="btn primary" id="runBtn">Unify profiles</button>
+      <p class="status" id="status"></p>
+    </aside>
+
+    <section class="results" id="results">
+      <div class="empty" id="empty">
+        <div class="empty-art">◇</div>
+        <h3>No profiles yet</h3>
+        <p>Load the demo data or drop your own source files, pick an output schema, then hit <b>Unify profiles</b>.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => document.querySelectorAll(s);
+  let files = [];
+  let activeConfig = "default";
+  let sampleMode = null;
+
+  const CONFIG_HINTS = {
+    default: "Full canonical schema — every field, with provenance and confidence.",
+    custom_minimal: "Minimal view — full_name, primary_email, phone, skills (renamed/remapped).",
+    recruiter_view: "Recruiter view — renamed fields, nested paths, provenance on, missing omitted.",
+  };
+  const SRC_LABEL = (name) => {
+    const n = name.toLowerCase();
+    if (n.endsWith(".csv")) return "CSV";
+    if (n.includes("github")) return "GitHub";
+    if (n.includes("linkedin")) return "LinkedIn";
+    if (n.endsWith(".json")) return "ATS";
+    if (n.includes("note")) return "Notes";
+    if (n.endsWith(".pdf") || n.endsWith(".docx") || n.endsWith(".txt")) return "Resume";
+    return "File";
+  };
+
+  function renderFiles() {
+    const ul = $("#filelist");
+    ul.innerHTML = "";
+    files.forEach((f, i) => {
+      const li = document.createElement("li");
+      li.innerHTML = '<span>' + f.name + '</span><span style="display:flex;gap:8px;align-items:center"><span class="tag">' + SRC_LABEL(f.name) + '</span><button class="x" data-i="' + i + '">×</button></span>';
+      ul.appendChild(li);
+    });
+    $$(".filelist .x").forEach((b) => b.addEventListener("click", () => { files.splice(+b.dataset.i, 1); sampleMode = null; renderFiles(); }));
+  }
+
+  const dz = $("#dropzone"), input = $("#fileInput");
+  dz.addEventListener("click", () => input.click());
+  input.addEventListener("change", () => { files = files.concat([...input.files]); sampleMode = null; renderFiles(); input.value = ""; });
+  ["dragenter", "dragover"].forEach((e) => dz.addEventListener(e, (ev) => { ev.preventDefault(); dz.classList.add("drag"); }));
+  ["dragleave", "drop"].forEach((e) => dz.addEventListener(e, (ev) => { ev.preventDefault(); dz.classList.remove("drag"); }));
+  dz.addEventListener("drop", (ev) => { files = files.concat([...ev.dataTransfer.files]); sampleMode = null; renderFiles(); });
+
+  $$(".seg-btn").forEach((b) => b.addEventListener("click", () => {
+    $$(".seg-btn").forEach((x) => x.classList.remove("active"));
+    b.classList.add("active");
+    activeConfig = b.dataset.config;
+    $("#configHint").textContent = CONFIG_HINTS[activeConfig];
+  }));
+  $$("[data-sample]").forEach((b) => b.addEventListener("click", () => {
+    sampleMode = b.dataset.sample; files = []; renderFiles();
+    toast(sampleMode === "batch" ? "Batch sample loaded (6 candidates)" : "Demo sample loaded (Maya · 6 sources)");
+  }));
+
+  $("#runBtn").addEventListener("click", run);
+  async function run() {
+    const btn = $("#runBtn");
+    if (!sampleMode && files.length === 0) { toast("Add some source files (or load a sample)"); return; }
+    btn.disabled = true; $("#status").textContent = "Unifying…";
+    try {
+      let res;
+      if (sampleMode) {
+        const body = new FormData();
+        body.append("which", sampleMode); body.append("config", activeConfig);
+        res = await fetch("/api/sample", { method: "POST", body });
+      } else {
+        const body = new FormData();
+        files.forEach((f) => body.append("files", f));
+        body.append("config", activeConfig);
+        res = await fetch("/api/unify", { method: "POST", body });
+      }
+      if (!res.ok) throw new Error("Server error " + res.status);
+      const data = await res.json();
+      renderResults(data);
+      $("#status").textContent = data.count + " profile(s) · schema: " + data.config;
+    } catch (err) {
+      toast("Could not reach the engine. Is the server running?");
+      $("#status").textContent = "Failed.";
+    } finally { btn.disabled = false; }
+  }
+
+  function confColor(c) { return c >= 0.85 ? "var(--good)" : c >= 0.6 ? "var(--mid)" : "var(--low)"; }
+  function initials(name) { if (!name) return "?"; return name.split(/\s+/).slice(0, 2).map((w) => w[0] || "").join("").toUpperCase(); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])); }
+
+  function renderResults(data) {
+    const root = $("#results");
+    root.innerHTML = "";
+    const sum = document.createElement("div");
+    sum.className = "summary";
+    sum.innerHTML = '<span class="big">' + data.count + '</span><span class="meta">unified profile' + (data.count === 1 ? "" : "s") + '</span><span class="sep"></span><span class="meta">output schema · <b>' + esc(data.config) + '</b></span><button class="toggle-btn toggle" id="rawToggle">Show raw JSON</button>';
+    root.appendChild(sum);
+    data.profiles.forEach((p) => root.appendChild(profileCard(p)));
+    const raw = document.createElement("pre");
+    raw.className = "json"; raw.style.display = "none";
+    const payload = data.config === "default" ? data.profiles : data.projected;
+    raw.textContent = JSON.stringify(payload.length === 1 ? payload[0] : payload, null, 2);
+    root.appendChild(raw);
+    $("#rawToggle").addEventListener("click", () => {
+      const open = raw.style.display === "none";
+      raw.style.display = open ? "block" : "none";
+      $("#rawToggle").textContent = open ? "Hide raw JSON" : "Show raw JSON";
+    });
+  }
+
+  function profileCard(p) {
+    const card = document.createElement("div");
+    card.className = "card";
+    const loc = [p.location && p.location.city, p.location && p.location.region, p.location && p.location.country].filter(Boolean).join(", ");
+    const c = p.overall_confidence || 0;
+    const links = p.links || {};
+    const linkRow = ["linkedin", "github", "portfolio"].filter((k) => links[k]).map((k) => '<a href="' + esc(links[k]) + '" target="_blank" rel="noopener">' + k + '</a>').join(" · ");
+    const skills = (p.skills || []).map((s) => '<span class="chip"><span class="dot" style="background:' + confColor(s.confidence) + '"></span>' + esc(s.name) + '<span class="pct">' + Math.round((s.confidence || 0) * 100) + '%</span></span>').join("");
+    const exp = (p.experience || []).map((e) => '<div class="tl"><div class="when">' + esc(e.start || "—") + ' → ' + esc(e.end || "Present") + '</div><div class="what"><b>' + esc(e.title || "") + '</b> · <span class="co">' + esc(e.company || "") + '</span>' + (e.summary ? '<p>' + esc(e.summary) + '</p>' : "") + '</div></div>').join("");
+    const edu = (p.education || []).map((e) => '<div class="kv"><span class="k">' + esc(e.end_year || "") + '</span><span>' + esc(e.institution || "") + ' — ' + esc(e.degree || "") + (e.field ? ", " + esc(e.field) : "") + '</span></div>').join("");
+    const prov = (p.provenance || []).map((pr) => '<tr><td class="f">' + esc(pr.field) + '</td><td><span class="src">' + esc(pr.source) + '</span></td><td class="method">' + esc(pr.method) + '</td></tr>').join("");
+
+    card.innerHTML =
+      '<div class="card-head"><div class="avatar">' + esc(initials(p.full_name)) + '</div>' +
+      '<div class="who"><h3>' + esc(p.full_name || "Unknown") + '</h3><p>' + esc(p.headline || "—") + '</p><span class="cid">' + esc(p.candidate_id) + '</span></div>' +
+      '<div class="conf-ring"><div class="val" style="color:' + confColor(c) + '">' + Math.round(c * 100) + '%</div><div class="lab">confidence</div></div></div>' +
+      '<div class="card-body">' +
+      '<div class="section"><h4>Contact</h4><div class="kv">' +
+      '<span class="k">Emails</span><span>' + ((p.emails || []).map(esc).join("<br>") || "—") + '</span>' +
+      '<span class="k">Phones</span><span>' + ((p.phones || []).map(esc).join("<br>") || "—") + '</span>' +
+      '<span class="k">Location</span><span>' + (esc(loc) || "—") + '</span>' +
+      '<span class="k">Links</span><span>' + (linkRow || "—") + '</span>' +
+      '<span class="k">Experience</span><span>' + (p.years_experience != null ? esc(p.years_experience) + " yrs" : "—") + '</span>' +
+      '</div></div>' +
+      (skills ? '<div class="section"><h4>Skills</h4><div class="chips">' + skills + '</div></div>' : "") +
+      (exp ? '<div class="section"><h4>Experience</h4><div class="timeline">' + exp + '</div></div>' : "") +
+      (edu ? '<div class="section"><h4>Education</h4>' + edu + '</div>' : "") +
+      (prov ? '<div class="section"><h4>Provenance — where each value came from</h4><details class="prov"><summary>' + (p.provenance || []).length + ' traced fields · click to expand</summary><table class="prov-table">' + prov + '</table></details></div>' : "") +
+      '</div>';
+    return card;
+  }
+
+  let toastTimer;
+  function toast(msg) {
+    const t = $("#toast");
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+  }
+  </script>
+</body>
+</html>

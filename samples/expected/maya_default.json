@@ -1,0 +1,270 @@
+{
+  "candidate_id": "cand_c16e19aad0",
+  "full_name": "Maya Patel",
+  "emails": [
+    "maya.patel@example.com",
+    "maya@mayapatel.dev"
+  ],
+  "phones": [
+    "+14155550137"
+  ],
+  "location": {
+    "city": "San Francisco",
+    "region": "CA",
+    "country": "US"
+  },
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/mayapatel",
+    "github": "https://github.com/mayap",
+    "portfolio": "https://mayapatel.dev",
+    "other": []
+  },
+  "headline": "Senior Backend Engineer",
+  "years_experience": 7.0,
+  "skills": [
+    {
+      "name": "AWS",
+      "confidence": 0.9,
+      "sources": [
+        "ats_json",
+        "resume"
+      ]
+    },
+    {
+      "name": "Distributed Systems",
+      "confidence": 0.8,
+      "sources": [
+        "linkedin"
+      ]
+    },
+    {
+      "name": "Docker",
+      "confidence": 0.7,
+      "sources": [
+        "resume"
+      ]
+    },
+    {
+      "name": "Go",
+      "confidence": 0.95,
+      "sources": [
+        "github",
+        "resume"
+      ]
+    },
+    {
+      "name": "JavaScript",
+      "confidence": 0.95,
+      "sources": [
+        "github",
+        "linkedin"
+      ]
+    },
+    {
+      "name": "Kubernetes",
+      "confidence": 0.95,
+      "sources": [
+        "ats_json",
+        "linkedin",
+        "resume"
+      ]
+    },
+    {
+      "name": "Leadership",
+      "confidence": 0.5,
+      "sources": [
+        "notes"
+      ]
+    },
+    {
+      "name": "PostgreSQL",
+      "confidence": 0.9,
+      "sources": [
+        "ats_json",
+        "resume"
+      ]
+    },
+    {
+      "name": "Python",
+      "confidence": 0.99,
+      "sources": [
+        "ats_json",
+        "github",
+        "linkedin",
+        "notes",
+        "resume"
+      ]
+    },
+    {
+      "name": "SQL",
+      "confidence": 0.9,
+      "sources": [
+        "github"
+      ]
+    },
+    {
+      "name": "System Design",
+      "confidence": 0.5,
+      "sources": [
+        "notes"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "company": "Globex Corp",
+      "title": "Senior Backend Engineer",
+      "start": "2021-03",
+      "end": null,
+      "summary": "Lead the payments platform serving millions of transactions daily."
+    },
+    {
+      "company": "Initech",
+      "title": "Software Engineer",
+      "start": "2018-06",
+      "end": "2021-02",
+      "summary": "Built internal REST APIs and data pipelines."
+    }
+  ],
+  "education": [
+    {
+      "institution": "UC Berkeley",
+      "degree": "B.S.",
+      "field": "Computer Science",
+      "end_year": 2018
+    }
+  ],
+  "provenance": [
+    {
+      "field": "education",
+      "source": "linkedin",
+      "method": "profile_parse"
+    },
+    {
+      "field": "emails",
+      "source": "ats_json",
+      "method": "json_field_map"
+    },
+    {
+      "field": "emails",
+      "source": "github",
+      "method": "api_fetch"
+    },
+    {
+      "field": "emails",
+      "source": "recruiter_csv",
+      "method": "csv_field"
+    },
+    {
+      "field": "emails",
+      "source": "resume",
+      "method": "text_extract"
+    },
+    {
+      "field": "experience",
+      "source": "linkedin",
+      "method": "profile_parse"
+    },
+    {
+      "field": "experience",
+      "source": "recruiter_csv",
+      "method": "csv_field"
+    },
+    {
+      "field": "full_name",
+      "source": "github",
+      "method": "api_fetch"
+    },
+    {
+      "field": "full_name",
+      "source": "linkedin",
+      "method": "profile_parse"
+    },
+    {
+      "field": "full_name",
+      "source": "notes",
+      "method": "nlp_heuristic"
+    },
+    {
+      "field": "full_name",
+      "source": "recruiter_csv",
+      "method": "csv_field"
+    },
+    {
+      "field": "full_name",
+      "source": "resume",
+      "method": "text_extract"
+    },
+    {
+      "field": "headline",
+      "source": "recruiter_csv",
+      "method": "csv_field"
+    },
+    {
+      "field": "links",
+      "source": "github",
+      "method": "api_fetch"
+    },
+    {
+      "field": "links",
+      "source": "linkedin",
+      "method": "profile_parse"
+    },
+    {
+      "field": "location",
+      "source": "github",
+      "method": "api_fetch"
+    },
+    {
+      "field": "phones",
+      "source": "ats_json",
+      "method": "json_field_map"
+    },
+    {
+      "field": "phones",
+      "source": "recruiter_csv",
+      "method": "csv_field"
+    },
+    {
+      "field": "phones",
+      "source": "resume",
+      "method": "text_extract"
+    },
+    {
+      "field": "skills",
+      "source": "ats_json",
+      "method": "json_field_map"
+    },
+    {
+      "field": "skills",
+      "source": "github",
+      "method": "api_fetch"
+    },
+    {
+      "field": "skills",
+      "source": "linkedin",
+      "method": "profile_parse"
+    },
+    {
+      "field": "skills",
+      "source": "notes",
+      "method": "nlp_heuristic"
+    },
+    {
+      "field": "skills",
+      "source": "resume",
+      "method": "text_extract"
+    },
+    {
+      "field": "years_experience",
+      "source": "ats_json",
+      "method": "json_field_map"
+    },
+    {
+      "field": "years_experience",
+      "source": "notes",
+      "method": "nlp_heuristic"
+    }
+  ],
+  "overall_confidence": 0.93
+}

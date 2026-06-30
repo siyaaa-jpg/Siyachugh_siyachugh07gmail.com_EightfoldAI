@@ -1,0 +1,159 @@
+{
+  "name": "Maya Patel",
+  "headline": "Senior Backend Engineer",
+  "city": "San Francisco",
+  "country": "US",
+  "emails": [
+    "maya.patel@example.com",
+    "maya@mayapatel.dev"
+  ],
+  "phone": "+14155550137",
+  "top_skills": [
+    "AWS",
+    "Distributed Systems",
+    "Docker",
+    "Go",
+    "JavaScript",
+    "Kubernetes",
+    "Leadership",
+    "PostgreSQL",
+    "Python",
+    "SQL",
+    "System Design"
+  ],
+  "years_experience": 7.0,
+  "linkedin": "https://www.linkedin.com/in/mayapatel",
+  "overall_confidence": 0.93,
+  "provenance": [
+    {
+      "field": "education",
+      "source": "linkedin",
+      "method": "profile_parse"
+    },
+    {
+      "field": "emails",
+      "source": "ats_json",
+      "method": "json_field_map"
+    },
+    {
+      "field": "emails",
+      "source": "github",
+      "method": "api_fetch"
+    },
+    {
+      "field": "emails",
+      "source": "recruiter_csv",
+      "method": "csv_field"
+    },
+    {
+      "field": "emails",
+      "source": "resume",
+      "method": "text_extract"
+    },
+    {
+      "field": "experience",
+      "source": "linkedin",
+      "method": "profile_parse"
+    },
+    {
+      "field": "experience",
+      "source": "recruiter_csv",
+      "method": "csv_field"
+    },
+    {
+      "field": "full_name",
+      "source": "github",
+      "method": "api_fetch"
+    },
+    {
+      "field": "full_name",
+      "source": "linkedin",
+      "method": "profile_parse"
+    },
+    {
+      "field": "full_name",
+      "source": "notes",
+      "method": "nlp_heuristic"
+    },
+    {
+      "field": "full_name",
+      "source": "recruiter_csv",
+      "method": "csv_field"
+    },
+    {
+      "field": "full_name",
+      "source": "resume",
+      "method": "text_extract"
+    },
+    {
+      "field": "headline",
+      "source": "recruiter_csv",
+      "method": "csv_field"
+    },
+    {
+      "field": "links",
+      "source": "github",
+      "method": "api_fetch"
+    },
+    {
+      "field": "links",
+      "source": "linkedin",
+      "method": "profile_parse"
+    },
+    {
+      "field": "location",
+      "source": "github",
+      "method": "api_fetch"
+    },
+    {
+      "field": "phones",
+      "source": "ats_json",
+      "method": "json_field_map"
+    },
+    {
+      "field": "phones",
+      "source": "recruiter_csv",
+      "method": "csv_field"
+    },
+    {
+      "field": "phones",
+      "source": "resume",
+      "method": "text_extract"
+    },
+    {
+      "field": "skills",
+      "source": "ats_json",
+      "method": "json_field_map"
+    },
+    {
+      "field": "skills",
+      "source": "github",
+      "method": "api_fetch"
+    },
+    {
+      "field": "skills",
+      "source": "linkedin",
+      "method": "profile_parse"
+    },
+    {
+      "field": "skills",
+      "source": "notes",
+      "method": "nlp_heuristic"
+    },
+    {
+      "field": "skills",
+      "source": "resume",
+      "method": "text_extract"
+    },
+    {
+      "field": "years_experience",
+      "source": "ats_json",
+      "method": "json_field_map"
+    },
+    {
+      "field": "years_experience",
+      "source": "notes",
+      "method": "nlp_heuristic"
+    }
+  ]
+}

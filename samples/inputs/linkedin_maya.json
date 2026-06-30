@@ -1,0 +1,26 @@
+{
+  "name": "Maya Patel",
+  "headline": "Senior Backend Engineer at Globex | Distributed Systems & Payments",
+  "profileUrl": "https://www.linkedin.com/in/mayapatel",
+  "location": "San Francisco, California",
+  "experience": [
+    {
+      "company": "Globex",
+      "title": "Senior Backend Engineer",
+      "start": "2021-03",
+      "end": "Present",
+      "summary": "Lead the payments platform serving millions of transactions daily."
+    },
+    {
+      "company": "Initech",
+      "title": "Software Engineer",
+      "start": "Jun 2018",
+      "end": "Feb 2021",
+      "summary": "Built internal REST APIs and data pipelines."
+    }
+  ],
+  "education": [
+    {"school": "UC Berkeley", "degree": "B.S.", "field": "Computer Science", "end_year": 2018}
+  ],
+  "skills": ["Python", "Distributed Systems", "Kubernetes", "JS"]
+}

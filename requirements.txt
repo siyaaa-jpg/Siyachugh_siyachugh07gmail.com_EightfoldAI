@@ -1,0 +1,16 @@
+# --- Required (core engine) ---
+pydantic>=2.5
+phonenumbers>=8.13          # E.164 phone normalization
+
+# --- Optional (richer parsing; engine degrades gracefully without them) ---
+pypdf>=4.0                  # resume .pdf extraction
+python-docx>=1.1            # resume .docx extraction
+pycountry>=23.12            # fuller country -> ISO-3166 alpha-2 lookup
+
+# --- Optional (web UI) ---
+fastapi>=0.110              # minimal web surface
+uvicorn>=0.29               # ASGI server for FastAPI
+python-multipart>=0.0.9     # file upload support
+
+# --- Dev ---
+pytest>=8.0

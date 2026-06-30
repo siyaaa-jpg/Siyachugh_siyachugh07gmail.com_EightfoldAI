@@ -1,0 +1,18 @@
+Maya Patel
+maya.patel@example.com | +1 415-555-0137 | San Francisco, CA
+
+Summary
+Senior backend engineer with 7 years building distributed data systems.
+
+Skills
+Python, Go, Kubernetes, PostgreSQL, AWS, Docker
+
+Experience
+Senior Backend Engineer — Globex (2021-03 - Present)
+  Lead the payments platform serving millions of transactions daily.
+
+Software Engineer — Initech (2018-06 - 2021-02)
+  Designed internal REST APIs and data pipelines.
+
+Education
+UC Berkeley — B.S., Computer Science (2018)

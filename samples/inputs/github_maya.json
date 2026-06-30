@@ -1,0 +1,10 @@
+{
+  "login": "mayap",
+  "name": "Maya Patel",
+  "bio": "Backend engineer. Distributed systems & data infrastructure.",
+  "html_url": "https://github.com/mayap",
+  "blog": "https://mayapatel.dev",
+  "location": "San Francisco, CA, US",
+  "email": "maya@mayapatel.dev",
+  "languages": ["Python", "Go", "JavaScript", "SQL"]
+}

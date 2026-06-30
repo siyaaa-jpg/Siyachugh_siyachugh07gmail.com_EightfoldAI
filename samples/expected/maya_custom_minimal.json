@@ -1,0 +1,19 @@
+{
+  "full_name": "Maya Patel",
+  "primary_email": "maya.patel@example.com",
+  "phone": "+14155550137",
+  "skills": [
+    "AWS",
+    "Distributed Systems",
+    "Docker",
+    "Go",
+    "JavaScript",
+    "Kubernetes",
+    "Leadership",
+    "PostgreSQL",
+    "Python",
+    "SQL",
+    "System Design"
+  ],
+  "overall_confidence": 0.93
+}

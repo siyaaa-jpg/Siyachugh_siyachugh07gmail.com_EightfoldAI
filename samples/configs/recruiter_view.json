@@ -1,0 +1,16 @@
+{
+  "fields": [
+    {"path": "name", "from": "full_name", "type": "string", "required": true},
+    {"path": "headline", "type": "string"},
+    {"path": "city", "from": "location.city", "type": "string"},
+    {"path": "country", "from": "location.country", "type": "string"},
+    {"path": "emails", "type": "string[]"},
+    {"path": "phone", "from": "phones[0]", "type": "string", "normalize": "E164"},
+    {"path": "top_skills", "from": "skills[].name", "type": "string[]", "normalize": "canonical"},
+    {"path": "years_experience", "type": "number"},
+    {"path": "linkedin", "from": "links.linkedin", "type": "string"}
+  ],
+  "include_confidence": true,
+  "include_provenance": true,
+  "on_missing": "omit"
+}

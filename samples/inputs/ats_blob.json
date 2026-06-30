@@ -1,0 +1,14 @@
+{
+  "applicant": {
+    "fullName": "Maya R. Patel",
+    "contactEmail": "Maya.Patel@example.com",
+    "mobile": "415-555-0137",
+    "currentTitle": "Senior Software Engineer",
+    "employer": "Globex",
+    "city": "San Francisco",
+    "state": "CA",
+    "country": "United States"
+  },
+  "skills": ["Python", "Postgres", "Kubernetes", "AWS"],
+  "totalYearsExp": 7
+}
